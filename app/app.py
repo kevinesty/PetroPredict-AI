@@ -141,8 +141,9 @@ elif page=='Exploración':
         classes=sorted(df['class'].dropna().unique().tolist())
         sources=sorted(df['_source'].dropna().astype(str).unique().tolist()) if '_source' in df else []
         if st.button('Restablecer filtros',key='sample_reset_filters'):
-            for filter_key in ('sample_variable_filter','sample_class_filter','sample_source_filter'):
-                st.session_state.pop(filter_key,None)
+            st.session_state['sample_variable_filter']='Todas las señales'
+            st.session_state['sample_class_filter']=classes
+            st.session_state['sample_source_filter']=sources
             st.rerun()
         f1,f2,f3=st.columns([1.25,1.2,1.2])
         selected_variable=f1.selectbox('Disponibilidad de variable',['Todas las señales',*feature_cols],key='sample_variable_filter')
