@@ -143,11 +143,11 @@ elif page=='Exploración':
         st.session_state.setdefault('sample_variable_filter','Todas las señales')
         st.session_state.setdefault('sample_class_filter',classes)
         st.session_state.setdefault('sample_source_filter',sources)
-        if st.button('Restablecer filtros',key='sample_reset_filters'):
+        def reset_sample_filters():
             st.session_state['sample_variable_filter']='Todas las señales'
             st.session_state['sample_class_filter']=classes
             st.session_state['sample_source_filter']=sources
-            st.rerun()
+        st.button('Restablecer filtros',key='sample_reset_filters',on_click=reset_sample_filters)
         f1,f2,f3=st.columns([1.25,1.2,1.2])
         selected_variable=f1.selectbox('Disponibilidad de variable',['Todas las señales',*feature_cols],key='sample_variable_filter')
         selected_classes=f2.multiselect('Clase',classes,key='sample_class_filter',format_func=lambda value:str(int(value)))
