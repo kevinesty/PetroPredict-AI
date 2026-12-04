@@ -1,0 +1,18 @@
+project:
+  name: PetroPredict AI
+  dataset_version: 2.0.0
+  target_rows: 20000
+  random_seed: 42
+  test_size: 0.25
+  data_root: data/raw
+  sample_path: data/processed/sample.parquet
+  model_path: models/petro_predict_pipeline.joblib
+  results_path: reports/results
+features:
+  - P-ANULAR
+  - P-PDG
+  - P-TPT
+  - P-MON-CKP
+  - QGL
+  - T-TPT
+  - T-PDG

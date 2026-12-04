@@ -1,0 +1,52 @@
+# Python and virtual environments
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+.venv-*/
+venv/
+env/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Local caches, temporary work, and backups
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.upstream-3w/
+tmp/
+backups/
+*.bak
+*.backup
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Raw 3W source corpus is not required by the app and must not be committed
+data/raw/*
+!data/raw/README.md
+
+# Commit the reduced real sample required by the app
+data/processed/*
+!data/processed/sample.parquet
+
+# Commit the trained pipeline required by prediction
+models/*
+!models/petro_predict_pipeline.joblib
+
+# Generated archives and distribution artifacts
+*.zip
+dist/
+build/
