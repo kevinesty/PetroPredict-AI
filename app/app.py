@@ -140,6 +140,9 @@ elif page=='Exploración':
         observation_variables=[c for c in df.columns if c not in metadata_columns]
         classes=sorted(df['class'].dropna().unique().tolist())
         sources=sorted(df['_source'].dropna().astype(str).unique().tolist()) if '_source' in df else []
+        st.session_state.setdefault('sample_variable_filter','Todas las señales')
+        st.session_state.setdefault('sample_class_filter',classes)
+        st.session_state.setdefault('sample_source_filter',sources)
         if st.button('Restablecer filtros',key='sample_reset_filters'):
             st.session_state['sample_variable_filter']='Todas las señales'
             st.session_state['sample_class_filter']=classes
@@ -147,8 +150,8 @@ elif page=='Exploración':
             st.rerun()
         f1,f2,f3=st.columns([1.25,1.2,1.2])
         selected_variable=f1.selectbox('Disponibilidad de variable',['Todas las señales',*feature_cols],key='sample_variable_filter')
-        selected_classes=f2.multiselect('Clase',classes,default=classes,key='sample_class_filter',format_func=lambda value:str(int(value)))
-        selected_sources=f3.multiselect('Origen',sources,default=sources,key='sample_source_filter')
+        selected_classes=f2.multiselect('Clase',classes,key='sample_class_filter',format_func=lambda value:str(int(value)))
+        selected_sources=f3.multiselect('Origen',sources,key='sample_source_filter')
 
         sample_rows=df.copy()
         sample_rows['_sample_row']=sample_rows.index
